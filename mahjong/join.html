@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join an American Mah Jongg table</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="You are invited to an American Mah Jongg table. Open it in the app, or get the free game on Google Play.">
+<meta property="og:title" content="Join my American Mah Jongg table">
+<meta property="og:description" content="Tap to join the game. American Mah Jongg is free on Google Play.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f7f1e6;--ink:#2a2a35;--muted:#5d5a66;--card:#fffdf8;--accent:#b8321f;--gold:#c98a26;--jade:#1f6f5c}
+@media (prefers-color-scheme:dark){:root{--bg:#141a26;--ink:#f3eee4;--muted:#b9b4aa;--card:#1d2535;--accent:#ff8a7a;--gold:#f5c451;--jade:#7fd1b9}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 16px 64px}
+header a{color:var(--muted);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.25;margin:.4em 0 .2em}h2{font-size:1.25rem;margin:1.2em 0 .3em;color:var(--accent)}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin:18px 0}
+.muted{color:var(--muted)}a{color:var(--accent)}footer{margin-top:40px;color:var(--muted);font-size:.9rem}
+.code{font-size:clamp(1.5rem,9vw,2.6rem);font-weight:800;letter-spacing:.25em;color:var(--jade);text-align:center;margin:6px 0 2px;padding-left:.25em;white-space:nowrap}
+.center{text-align:center}
+.btn{display:block;width:100%;margin:12px 0;padding:16px 18px;border-radius:14px;border:0;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.primary{background:var(--jade);color:#fff}
+@media (prefers-color-scheme:dark){.primary{color:#0d1f1a}}
+.store{background:var(--gold);color:#2a1a00}
+.quiet{background:transparent;color:var(--ink);border:2px solid var(--muted)}
+ol{padding-left:1.3em}li{margin:.35em 0}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><a href="/">Amberlane Labs</a></header>
+
+<section id="invite" hidden>
+  <h1>You are invited to an American Mah Jongg table</h1>
+  <div class="card">
+    <p class="center muted" style="margin:0">Your table code</p>
+    <p class="code" id="code" aria-live="polite"></p>
+    <button class="btn quiet" id="copy" type="button">Copy the code</button>
+    <a class="btn primary" id="open" hidden>Open in the app</a>
+    <a class="btn store" id="store">Get American Mah Jongg on Google Play</a>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">How to join</h2>
+    <ol id="steps-android" hidden>
+      <li>If you have the game, tap <strong>Open in the app</strong>.</li>
+      <li>If not, tap <strong>Get American Mah Jongg on Google Play</strong> and install it (it is free).</li>
+      <li>Then come back to this page and tap <strong>Open in the app</strong>, or open the game, tap <strong>Play online</strong>, then <strong>Join with a code</strong>, and type the code above.</li>
+    </ol>
+    <ol id="steps-other">
+      <li>American Mah Jongg is for Android phones and tablets.</li>
+      <li>Install it from Google Play (it is free).</li>
+      <li>Open the game, tap <strong>Play online</strong>, then <strong>Join with a code</strong>, and type the code above.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="nocode" hidden>
+  <h1>This invite has no table code</h1>
+  <div class="card">
+    <p>The link may have been cut short. Ask your friend to send it again, or to tell you their table code (6 letters and numbers).</p>
+    <p>To join with a code: open American Mah Jongg, tap <strong>Play online</strong>, then <strong>Join with a code</strong>.</p>
+    <a class="btn store" id="store2">Get American Mah Jongg on Google Play</a>
+  </div>
+</section>
+
+<noscript><div class="card"><p>Open American Mah Jongg, tap <strong>Play online</strong>, then <strong>Join with a code</strong>, and type the table code from this link (the 6 letters and numbers after <code>code=</code>).</p></div></noscript>
+
+<footer>© 2026 <a href="/">Amberlane Labs</a></footer>
+</main>
+<script>
+(function () {
+  var pkg = 'com.talhabyte.americanmahjong';
+  var play = 'https://play.google.com/store/apps/details?id=' + pkg;
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('code') || '').trim().toUpperCase();
+  var android = /Android/i.test(navigator.userAgent);
+  document.getElementById('store').href = play;
+  document.getElementById('store2').href = play;
+  if (!/^[A-Z0-9]{6}$/.test(code)) {
+    document.getElementById('nocode').hidden = false;
+    return;
+  }
+  document.getElementById('invite').hidden = false;
+  var shown = document.getElementById('code');
+  shown.textContent = code;
+  // Read the code letter by letter.
+  shown.setAttribute('aria-label', 'Table code: ' + code.split('').join(' '));
+  if (android) {
+    // Opens the app at the table; without the app, Chrome goes to Google Play.
+    var open = document.getElementById('open');
+    open.href = 'intent://join?code=' + code + '#Intent;scheme=americanmahjong;package=' + pkg +
+      ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    open.hidden = false;
+    document.getElementById('steps-android').hidden = false;
+    document.getElementById('steps-other').hidden = true;
+  }
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    function done() { copy.textContent = 'Copied!'; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(done, function () { copy.textContent = 'Copy failed: the code is ' + code; });
+    } else {
+      copy.textContent = 'The code is ' + code;
+    }
+  });
+})();
+</script>
+</body></html>

@@ -4,3 +4,4 @@ Website for Amberlane Labs games: https://amberlanelabs.github.io
 
 - `app-ads.txt` — authorised ad sellers (AdMob)
 - `mahjong-clarity/` — app page, privacy policy, terms
+- `mahjong/join.html` — American Mah Jongg invite links (`/mahjong/join?code=ABC123`): shows the table code, opens the app, or links to Google Play
